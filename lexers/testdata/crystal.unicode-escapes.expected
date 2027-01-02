@@ -1,0 +1,18 @@
+[
+  {"type":"LiteralStringDouble","value":"\""},
+  {"type":"LiteralStringEscape","value":"\\u0041"},
+  {"type":"LiteralStringDouble","value":" "},
+  {"type":"LiteralStringEscape","value":"\\u{1F600}"},
+  {"type":"LiteralStringDouble","value":" "},
+  {"type":"LiteralStringEscape","value":"\\u{41 42}"},
+  {"type":"LiteralStringDouble","value":"\""},
+  {"type":"Text","value":"\n"},
+  {"type":"Operator","value":"\u003c\u003c-"},
+  {"type":"LiteralStringDelimiter","value":"TEXT"},
+  {"type":"Text","value":"\n"},
+  {"type":"LiteralStringHeredoc","value":"  "},
+  {"type":"LiteralStringEscape","value":"\\u{41}"},
+  {"type":"LiteralStringHeredoc","value":"\n  "},
+  {"type":"LiteralStringDelimiter","value":"TEXT"},
+  {"type":"Text","value":"\n"}
+]

@@ -250,7 +250,7 @@
       </rule>
     </state>
     <state name="string-escaped">
-      <rule pattern="\\([\\befnstv#&#34;\&#39;]|x[a-fA-F0-9]{1,2}|[0-7]{1,3})">
+      <rule pattern="\\([\\befnstv#&#34;\&#39;]|x[a-fA-F0-9]{1,2}|u[a-fA-F0-9]{4}|u\{[a-fA-F0-9]{1,6}(?: [a-fA-F0-9]{1,6})*\}|[0-7]{1,3})">
         <token type="LiteralStringEscape"/>
       </rule>
     </state>

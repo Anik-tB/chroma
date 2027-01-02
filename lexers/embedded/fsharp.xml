@@ -49,6 +49,9 @@
       <rule pattern="\\\n">
         <token type="LiteralString"/>
       </rule>
+      <rule pattern="\\">
+        <token type="LiteralString"/>
+      </rule>
       <rule pattern="\n">
         <token type="LiteralString"/>
       </rule>
@@ -85,6 +88,89 @@
       </rule>
       <rule pattern="&#34;">
         <token type="LiteralString"/>
+      </rule>
+    </state>
+    <state name="istring">
+      <rule pattern="\{\{|\}\}">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="\{">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation"/>
+      </rule>
+      <rule pattern="\}">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="[^\\&#34;{}]+">
+        <token type="LiteralString"/>
+      </rule>
+      <rule>
+        <include state="string"/>
+      </rule>
+    </state>
+    <state name="ilstring">
+      <rule pattern="\{\{|\}\}">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="\{">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation"/>
+      </rule>
+      <rule pattern="\}">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="[^&#34;{}]+">
+        <token type="LiteralString"/>
+      </rule>
+      <rule>
+        <include state="lstring"/>
+      </rule>
+    </state>
+    <state name="itqs">
+      <rule pattern="\{\{|\}\}">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="\{">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation"/>
+      </rule>
+      <rule pattern="\}">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="[^&#34;{}]+">
+        <token type="LiteralString"/>
+      </rule>
+      <rule>
+        <include state="tqs"/>
+      </rule>
+    </state>
+    <state name="interpolation">
+      <rule pattern=":(?![:=&gt;?])[^(){}&#34;\n]*(?=\})">
+        <token type="LiteralStringInterpol"/>
+      </rule>
+      <rule pattern="\}">
+        <token type="LiteralStringInterpol"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\{">
+        <token type="Operator"/>
+        <push state="interpolation-braces"/>
+      </rule>
+      <rule>
+        <include state="root"/>
+      </rule>
+    </state>
+    <state name="interpolation-braces">
+      <rule pattern="\}">
+        <token type="Operator"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\{">
+        <token type="Operator"/>
+        <push/>
+      </rule>
+      <rule>
+        <include state="root"/>
       </rule>
     </state>
     <state name="escape-sequence">
@@ -128,6 +214,18 @@
         <token type="Comment"/>
         <push state="comment"/>
       </rule>
+      <rule pattern="(?:\$@|@\$)&#34;">
+        <token type="LiteralString"/>
+        <push state="ilstring"/>
+      </rule>
+      <rule pattern="\$&#34;&#34;&#34;">
+        <token type="LiteralString"/>
+        <push state="itqs"/>
+      </rule>
+      <rule pattern="\$&#34;">
+        <token type="LiteralString"/>
+        <push state="istring"/>
+      </rule>
       <rule pattern="@&#34;">
         <token type="LiteralString"/>
         <push state="lstring"/>
@@ -147,7 +245,7 @@
           <token type="NameNamespace"/>
         </bygroups>
       </rule>
-      <rule pattern="\b(let!?)(\s+)(\w+)">
+      <rule pattern="\b(let!?)(\s+)(\w[\w&#39;]*)">
         <bygroups>
           <token type="Keyword"/>
           <token type="Text"/>

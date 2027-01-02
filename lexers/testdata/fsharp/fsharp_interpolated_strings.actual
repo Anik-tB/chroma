@@ -1,0 +1,6 @@
+let x' = 1
+let a = $"{x'} and {{braces}} {1.5:N2}"
+let b = $@"c:\{name}\logs"
+let c = $"""say "{List.sum [ 1; 2 ]}" """
+let d = $"{ { X = 1 }.X }"
+let e = "\d+ {plain}"

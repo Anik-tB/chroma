@@ -1,0 +1,9 @@
+(ns
+  app.core)
+(defn
+  sum [xs]
+  (reduce + 0 xs))
+(do
+  (cond
+    (nil? x) (list)
+    :else (do-it #_ignored x)))
