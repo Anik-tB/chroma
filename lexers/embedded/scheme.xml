@@ -17,9 +17,12 @@
         <token type="CommentMultiline"/>
         <push state="multiline-comment"/>
       </rule>
-      <rule pattern="#;\s*\(">
+      <rule pattern="#;\s*[#&#39;`,@]*\(">
         <token type="Comment"/>
         <push state="commented-form"/>
+      </rule>
+      <rule pattern="#;\s*(?:&#34;(?:\\[\s\S]|[^&#34;\\])*&#34;|[^\s()\[\]&#34;;]+)">
+        <token type="Comment"/>
       </rule>
       <rule pattern="#!r6rs">
         <token type="Comment"/>
@@ -48,7 +51,7 @@
       <rule pattern="(&#39;|#|`|,@|,|\.)">
         <token type="Operator"/>
       </rule>
-      <rule pattern="(lambda |define |if |else |cond |and |or |case |let |let\* |letrec |begin |do |delay |set\! |\=\&gt; |quote |quasiquote |unquote |unquote\-splicing |define\-syntax |let\-syntax |letrec\-syntax |syntax\-rules )">
+      <rule pattern="(lambda|define|if|else|cond|and|or|case|let|let\*|letrec|begin|do|delay|set\!|\=\&gt;|quote|quasiquote|unquote|unquote\-splicing|define\-syntax|let\-syntax|letrec\-syntax|syntax\-rules)(?![\w!$%&amp;*+,/:&lt;=&gt;?@^~|-])">
         <token type="Keyword"/>
       </rule>
       <rule pattern="(?&lt;=&#39;\()[\w!$%&amp;*+,/:&lt;=&gt;?@^~|-]+">
@@ -57,7 +60,7 @@
       <rule pattern="(?&lt;=#\()[\w!$%&amp;*+,/:&lt;=&gt;?@^~|-]+">
         <token type="NameVariable"/>
       </rule>
-      <rule pattern="(?&lt;=\()(\* |\+ |\- |\/ |\&lt; |\&lt;\= |\= |\&gt; |\&gt;\= |abs |acos |angle |append |apply |asin |assoc |assq |assv |atan |boolean\? |caaaar |caaadr |caaar |caadar |caaddr |caadr |caar |cadaar |cadadr |cadar |caddar |cadddr |caddr |cadr |call\-with\-current\-continuation |call\-with\-input\-file |call\-with\-output\-file |call\-with\-values |call\/cc |car |cdaaar |cdaadr |cdaar |cdadar |cdaddr |cdadr |cdar |cddaar |cddadr |cddar |cdddar |cddddr |cdddr |cddr |cdr |ceiling |char\-\&gt;integer |char\-alphabetic\? |char\-ci\&lt;\=\? |char\-ci\&lt;\? |char\-ci\=\? |char\-ci\&gt;\=\? |char\-ci\&gt;\? |char\-downcase |char\-lower\-case\? |char\-numeric\? |char\-ready\? |char\-upcase |char\-upper\-case\? |char\-whitespace\? |char\&lt;\=\? |char\&lt;\? |char\=\? |char\&gt;\=\? |char\&gt;\? |char\? |close\-input\-port |close\-output\-port |complex\? |cons |cos |current\-input\-port |current\-output\-port |denominator |display |dynamic\-wind |eof\-object\? |eq\? |equal\? |eqv\? |eval |even\? |exact\-\&gt;inexact |exact\? |exp |expt |floor |for\-each |force |gcd |imag\-part |inexact\-\&gt;exact |inexact\? |input\-port\? |integer\-\&gt;char |integer\? |interaction\-environment |lcm |length |list |list\-\&gt;string |list\-\&gt;vector |list\-ref |list\-tail |list\? |load |log |magnitude |make\-polar |make\-rectangular |make\-string |make\-vector |map |max |member |memq |memv |min |modulo |negative\? |newline |not |null\-environment |null\? |number\-\&gt;string |number\? |numerator |odd\? |open\-input\-file |open\-output\-file |output\-port\? |pair\? |peek\-char |port\? |positive\? |procedure\? |quotient |rational\? |rationalize |read |read\-char |real\-part |real\? |remainder |reverse |round |scheme\-report\-environment |set\-car\! |set\-cdr\! |sin |sqrt |string |string\-\&gt;list |string\-\&gt;number |string\-\&gt;symbol |string\-append |string\-ci\&lt;\=\? |string\-ci\&lt;\? |string\-ci\=\? |string\-ci\&gt;\=\? |string\-ci\&gt;\? |string\-copy |string\-fill\! |string\-length |string\-ref |string\-set\! |string\&lt;\=\? |string\&lt;\? |string\=\? |string\&gt;\=\? |string\&gt;\? |string\? |substring |symbol\-\&gt;string |symbol\? |tan |transcript\-off |transcript\-on |truncate |values |vector |vector\-\&gt;list |vector\-fill\! |vector\-length |vector\-ref |vector\-set\! |vector\? |with\-input\-from\-file |with\-output\-to\-file |write |write\-char |zero\? )">
+      <rule pattern="(?&lt;=\()(\*|\+|\-|\/|\&lt;|\&lt;\=|\=|\&gt;|\&gt;\=|abs|acos|angle|append|apply|asin|assoc|assq|assv|atan|boolean\?|caaaar|caaadr|caaar|caadar|caaddr|caadr|caar|cadaar|cadadr|cadar|caddar|cadddr|caddr|cadr|call\-with\-current\-continuation|call\-with\-input\-file|call\-with\-output\-file|call\-with\-values|call\/cc|car|cdaaar|cdaadr|cdaar|cdadar|cdaddr|cdadr|cdar|cddaar|cddadr|cddar|cdddar|cddddr|cdddr|cddr|cdr|ceiling|char\-\&gt;integer|char\-alphabetic\?|char\-ci\&lt;\=\?|char\-ci\&lt;\?|char\-ci\=\?|char\-ci\&gt;\=\?|char\-ci\&gt;\?|char\-downcase|char\-lower\-case\?|char\-numeric\?|char\-ready\?|char\-upcase|char\-upper\-case\?|char\-whitespace\?|char\&lt;\=\?|char\&lt;\?|char\=\?|char\&gt;\=\?|char\&gt;\?|char\?|close\-input\-port|close\-output\-port|complex\?|cons|cos|current\-input\-port|current\-output\-port|denominator|display|dynamic\-wind|eof\-object\?|eq\?|equal\?|eqv\?|eval|even\?|exact\-\&gt;inexact|exact\?|exp|expt|floor|for\-each|force|gcd|imag\-part|inexact\-\&gt;exact|inexact\?|input\-port\?|integer\-\&gt;char|integer\?|interaction\-environment|lcm|length|list|list\-\&gt;string|list\-\&gt;vector|list\-ref|list\-tail|list\?|load|log|magnitude|make\-polar|make\-rectangular|make\-string|make\-vector|map|max|member|memq|memv|min|modulo|negative\?|newline|not|null\-environment|null\?|number\-\&gt;string|number\?|numerator|odd\?|open\-input\-file|open\-output\-file|output\-port\?|pair\?|peek\-char|port\?|positive\?|procedure\?|quotient|rational\?|rationalize|read|read\-char|real\-part|real\?|remainder|reverse|round|scheme\-report\-environment|set\-car\!|set\-cdr\!|sin|sqrt|string|string\-\&gt;list|string\-\&gt;number|string\-\&gt;symbol|string\-append|string\-ci\&lt;\=\?|string\-ci\&lt;\?|string\-ci\=\?|string\-ci\&gt;\=\?|string\-ci\&gt;\?|string\-copy|string\-fill\!|string\-length|string\-ref|string\-set\!|string\&lt;\=\?|string\&lt;\?|string\=\?|string\&gt;\=\?|string\&gt;\?|string\?|substring|symbol\-\&gt;string|symbol\?|tan|transcript\-off|transcript\-on|truncate|values|vector|vector\-\&gt;list|vector\-fill\!|vector\-length|vector\-ref|vector\-set\!|vector\?|with\-input\-from\-file|with\-output\-to\-file|write|write\-char|zero\?)(?![\w!$%&amp;*+,/:&lt;=&gt;?@^~|-])">
         <token type="NameBuiltin"/>
       </rule>
       <rule pattern="(?&lt;=\()[\w!$%&amp;*+,/:&lt;=&gt;?@^~|-]+">

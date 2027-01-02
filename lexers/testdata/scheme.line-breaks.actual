@@ -1,0 +1,6 @@
+(define
+  (sum xs)
+  (cond
+    ((null? xs) (list))
+    (else (let* ((x 1)) (list-copy x)))))
+(foo #;bar 1 #;'(baz) 2 #;"a)" 3)

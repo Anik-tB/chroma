@@ -17,14 +17,17 @@
       <rule pattern="-?\d+\.\d+">
         <token type="LiteralNumberFloat"/>
       </rule>
-      <rule pattern="-?\d+">
-        <token type="LiteralNumberInteger"/>
+      <rule pattern="-?0[xX][a-fA-F0-9]+">
+        <token type="LiteralNumberHex"/>
       </rule>
-      <rule pattern="0[0-7]+j?">
+      <rule pattern="-?0[oO][0-7]+">
         <token type="LiteralNumberOct"/>
       </rule>
-      <rule pattern="0[xX][a-fA-F0-9]+">
-        <token type="LiteralNumberHex"/>
+      <rule pattern="-?0[bB][01]+">
+        <token type="LiteralNumberBin"/>
+      </rule>
+      <rule pattern="-?\d+">
+        <token type="LiteralNumberInteger"/>
       </rule>
       <rule pattern="&#34;(\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralString"/>
@@ -59,13 +62,13 @@
       <rule>
         <include state="py-builtins"/>
       </rule>
-      <rule pattern="(eval-when-compile|eval-and-compile|with-decorator|unquote-splice|quasiquote|list_comp|unquote|foreach|kwapply|import|not-in|unless|is-not|quote|progn|slice|assoc|first|while|when|rest|cond|&lt;&lt;=|-&gt;&gt;|for|get|&gt;&gt;=|let|cdr|car|is|-&gt;|do|in|\||~|,) ">
+      <rule pattern="(eval-when-compile|eval-and-compile|with-decorator|unquote-splice|quasiquote|list_comp|unquote|foreach|kwapply|import|not-in|unless|is-not|quote|progn|slice|assoc|first|while|when|rest|cond|&lt;&lt;=|-&gt;&gt;|for|get|&gt;&gt;=|let|cdr|car|is|-&gt;|do|in|\||~|,)(?![\w!$%*+&lt;=&gt;?/.#&#39;-])">
         <token type="Keyword"/>
       </rule>
-      <rule pattern="(defmacro|defclass|lambda|defun|defn|setv|def|fn) ">
+      <rule pattern="(defmacro|defclass|lambda|defun|defn|setv|def|fn)(?![\w!$%*+&lt;=&gt;?/.#&#39;-])">
         <token type="KeywordDeclaration"/>
       </rule>
-      <rule pattern="(repeatedly|take_while|iterator\?|iterable\?|instance\?|distinct|take_nth|numeric\?|iterate|filter|repeat|remove|even\?|none\?|cycle|zero\?|odd\?|pos\?|neg\?|take|drop|inc|dec|nth) ">
+      <rule pattern="(repeatedly|take_while|iterator\?|iterable\?|instance\?|distinct|take_nth|numeric\?|iterate|filter|repeat|remove|even\?|none\?|cycle|zero\?|odd\?|pos\?|neg\?|take|drop|inc|dec|nth)(?![\w!$%*+&lt;=&gt;?/.#&#39;-])">
         <token type="NameBuiltin"/>
       </rule>
       <rule pattern="(?&lt;=\()(?!#)[\w!$%*+&lt;=&gt;?/.#-]+">

@@ -1,0 +1,5 @@
+(defn
+  sum [xs]
+  (cond
+    [(none? xs) (first)]
+    [True (do-it [0x1F -0x1F 0o17 0b101 -3 1.5])]))

@@ -1,6 +1,7 @@
 [
   {"type":"Punctuation","value":"("},
-  {"type":"NameBuiltin","value":"+ "},
+  {"type":"NameBuiltin","value":"+"},
+  {"type":"Text","value":" "},
   {"type":"LiteralNumberFloat","value":"1e10"},
   {"type":"Text","value":" "},
   {"type":"LiteralNumberFloat","value":"1.5e-3"},
